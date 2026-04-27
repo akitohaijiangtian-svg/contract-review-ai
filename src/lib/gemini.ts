@@ -25,8 +25,13 @@ export async function analyzeContract(
 
   let payload: GeminiResponsePayload;
   try {
-    payload = JSON.parse(responseText);
+    // responseMimeType: "application/json" でも前後に余分なテキストが付く場合があるため
+    // JSON 部分だけを抽出してからパースする
+    const jsonMatch = responseText.match(/\{[\s\S]*\}/);
+    const jsonStr = jsonMatch ? jsonMatch[0] : responseText;
+    payload = JSON.parse(jsonStr);
   } catch {
+    console.error("Gemini raw response:", responseText.slice(0, 500));
     throw new Error("AIからの応答を解析できませんでした。もう一度お試しください。");
   }
 
