@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --ink:     #0d0f14;
+  --ink-2:   #1c2033;
+  --ink-3:   #2e3350;
+  --mist:    #f7f6f3;
+  --paper:   #ffffff;
+  --gold:    #b8860b;
+  --gold-lt: #f5c842;
+  --border:  #e2e0d8;
+
+  /* Risk */
+  --risk-high-text:   #b91c1c;
+  --risk-high-bg:     #fff1f1;
+  --risk-high-border: #fecaca;
+  --risk-med-text:    #c2410c;
+  --risk-med-bg:      #fff7ed;
+  --risk-med-border:  #fed7aa;
+  --risk-low-text:    #854d0e;
+  --risk-low-bg:      #fefce8;
+  --risk-low-border:  #fef08a;
+  --risk-info-text:   #374151;
+  --risk-info-bg:     #f9fafb;
+  --risk-info-border: #e5e7eb;
+}
+
+@theme inline {
+  --font-sans:    var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono:    var(--font-mono);
+  --color-ink:    var(--ink);
+  --color-ink-2:  var(--ink-2);
+  --color-ink-3:  var(--ink-3);
+  --color-mist:   var(--mist);
+  --color-paper:  var(--paper);
+  --color-gold:   var(--gold);
+  --color-border: var(--border);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--mist);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-display { font-family: var(--font-display), Georgia, serif; }
+.font-mono    { font-family: var(--font-mono), monospace; }
+
+/* Subtle dot grid for light hero */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(0,0,0,0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Fade in */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.5s ease both; }
+.fade-up-1 { animation-delay: 0.05s; }
+.fade-up-2 { animation-delay: 0.12s; }
+.fade-up-3 { animation-delay: 0.20s; }
