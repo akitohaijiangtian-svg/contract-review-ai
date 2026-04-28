@@ -122,7 +122,7 @@ export default function HomePage() {
                   className="w-full rounded-xl py-3.5 text-sm font-semibold tracking-wide transition-all duration-200"
                   style={canSubmit
                     ? { background: "var(--ink)", color: "#fff", boxShadow: "0 2px 12px rgba(0,0,0,0.18)" }
-                    : { background: "#e5e5e3", color: "#aaa", cursor: "not-allowed" }}
+                    : { background: "#e5e5e3", color: "#666", cursor: "not-allowed" }}
                 >
                   レビューを開始する →
                 </button>
@@ -142,7 +142,7 @@ export default function HomePage() {
         <section>
           <p className="font-mono text-xs tracking-widest uppercase mb-5"
              style={{ color: "var(--gold)" }}>How it works</p>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {STEPS.map((s) => (
               <div key={s.n} className="rounded-xl p-5"
                    style={{ background: "var(--paper)", border: "1px solid var(--border)" }}>
@@ -159,7 +159,7 @@ export default function HomePage() {
         <section>
           <p className="font-mono text-xs tracking-widest uppercase mb-5"
              style={{ color: "var(--gold)" }}>Analysis scope</p>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {CATEGORIES.map((cat) => (
               <div key={cat.name} className="rounded-xl p-4"
                    style={{ background: "var(--paper)", border: "1px solid var(--border)" }}>
@@ -226,7 +226,7 @@ export default function HomePage() {
         </section>
 
         {/* Disclaimer */}
-        <p className="text-center text-xs pb-6" style={{ color: "#bbb" }}>
+        <p className="text-center text-xs pb-6" style={{ color: "#888" }}>
           本ツールはAIによる参考情報です。法的判断は弁護士等の専門家にご相談ください。
         </p>
 

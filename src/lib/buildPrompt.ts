@@ -93,5 +93,11 @@ ${truncated}
 - 越境移転の適切性（第28条）
 
 問題が見つからないカテゴリは findings を空配列 [] にし、overallRisk を "INFO" にすること。
-categoriesは必ず上記4要素をすべて含めること。`;
+categoriesは必ず上記4要素をすべて含めること。
+
+### overallRisk の決定ルール
+- categories内にHIGHが1つでもあれば "HIGH"
+- HIGHがなくMEDIUMが1つでもあれば "MEDIUM"
+- LOW以下のみであれば "LOW"
+- findingsが全カテゴリで空なら "INFO"`;
 }

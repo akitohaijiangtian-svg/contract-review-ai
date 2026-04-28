@@ -41,7 +41,14 @@ export default function FileUploadZone({ file, onChange }: Props) {
           </p>
         </div>
         <p className="text-xs font-mono" style={{ color: "#bbb" }}>PDF · DOCX · 最大10MB</p>
-        <input ref={inputRef} type="file" accept=".pdf,.docx" className="hidden" onChange={(e) => onChange(e.target.files?.[0] ?? null)} />
+        <input
+          ref={inputRef}
+          type="file"
+          accept=".pdf,.docx"
+          aria-label="契約書ファイルを選択（PDF・DOCX、最大10MB）"
+          className="hidden"
+          onChange={(e) => onChange(e.target.files?.[0] ?? null)}
+        />
       </div>
 
       {file && (
@@ -53,10 +60,12 @@ export default function FileUploadZone({ file, onChange }: Props) {
               {(file.size / 1024).toFixed(0)} KB
             </span>
           </span>
-          <button type="button" onClick={() => onChange(null)}
-                  className="text-xs ml-3 transition-colors" style={{ color: "#86efac" }}
-                  onMouseOver={e => (e.currentTarget.style.color = "#ef4444")}
-                  onMouseOut={e => (e.currentTarget.style.color = "#86efac")}>
+          <button
+            type="button"
+            onClick={() => onChange(null)}
+            aria-label={`ファイルを削除`}
+            className="text-xs ml-3 transition-colors file-remove-btn"
+          >
             削除
           </button>
         </div>

@@ -10,7 +10,18 @@ interface Props {
 export default function TextPasteArea({ value, onChange }: Props) {
   return (
     <div className="w-full">
+      <label
+        htmlFor="contract-text"
+        className="block text-xs font-semibold mb-1.5"
+        style={{ color: "var(--ink)" }}
+      >
+        契約書テキスト
+        <span className="ml-1.5 font-normal" style={{ color: "#888" }}>
+          （50文字以上）
+        </span>
+      </label>
       <textarea
+        id="contract-text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="契約書のテキストをここに貼り付けてください..."

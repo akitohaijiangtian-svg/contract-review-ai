@@ -6,8 +6,10 @@ export default function Logo({ size = 180 }: { size?: number }) {
       viewBox="0 0 180 180"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="契約書AIレビュー ロゴ"
+      role="img"
+      aria-labelledby="logo-title"
     >
+      <title id="logo-title">契約書AIレビュー ロゴ</title>
       {/* Outer circle */}
       <circle cx="90" cy="90" r="84" stroke="#b8860b" strokeWidth="1.5" strokeDasharray="4 6" opacity="0.3" />
 
